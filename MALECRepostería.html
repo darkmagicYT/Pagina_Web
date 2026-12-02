@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MALEC Repostería</title>
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--tx:#2b1d24;--mu:#7a6670;--ac:#c2407a;--ac2:#f08a5d;--pu:#5b1a5e;--bd:#ecdcd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1317;--card:#271b21;--tx:#f6ebee;--mu:#bfa8b1;--ac:#f27bb0;--ac2:#f6a47e;--pu:#e9a9ec;--bd:#3d2b34}}
+:root[data-theme="dark"]{--bg:#1b1317;--card:#271b21;--tx:#f6ebee;--mu:#bfa8b1;--ac:#f27bb0;--ac2:#f6a47e;--pu:#e9a9ec;--bd:#3d2b34}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,'Times New Roman',serif}
+h1,h2,h3{font-family:'Palatino Linotype',Georgia,serif;margin:0 0 .5em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:8px 16px;overflow-x:auto}
+.logo{font:italic 26px Georgia,serif;color:var(--pu);white-space:nowrap}
+nav{display:flex;gap:4px;flex:1}
+nav button,.tabs button{border:0;background:none;color:var(--tx);padding:7px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+nav button:hover{background:var(--bd)}
+nav button.on,.tabs button.on{background:var(--ac);color:#fff}
+#th{border:1px solid var(--bd);background:none;color:var(--tx);border-radius:99px;padding:6px 10px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{display:none;animation:f .4s}section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{text-align:center;padding:50px 20px;border-radius:24px;background:linear-gradient(135deg,#f9a98b,#e86fa6 55%,#a65ac0);color:#fff}
+.hero h1{font:italic 64px Georgia,serif;margin:0}.hero p{font-size:20px;margin:.3em 0 1em}
+.btn{display:inline-block;background:#fff;color:#5b1a5e;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.card h3{color:var(--ac);font-size:18px}.card p{margin:0;color:var(--mu)}
+.sub{color:var(--mu);margin-top:-.3em}
+.tl{border-left:3px solid var(--ac2);margin-left:8px;padding-left:20px}
+.tl .card{margin-bottom:14px;position:relative}.tl .card:before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.mv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mv .card{padding:28px}.mv h2{font-size:34px;color:var(--pu)}
+.val{cursor:pointer;transition:.2s}.val:hover{transform:translateY(-3px);border-color:var(--ac)}
+.val p{display:none;margin-top:6px}.val.on p{display:block}
+.root{background:var(--pu);color:#fff;text-align:center;border-radius:14px;padding:14px;max-width:320px;margin:0 auto 6px;font-weight:bold}
+.legal{text-align:center;color:var(--mu);font-size:14px;margin-bottom:16px}
+.area{cursor:pointer}.area ul{display:none;margin:8px 0 0;padding-left:18px;color:var(--mu);font-size:14px}.area.on ul{display:block}
+.area h3{display:flex;justify-content:space-between}.area h3:after{content:"+";}.area.on h3:after{content:"–"}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--bd);background:var(--card)}
+.list li{margin:.4em 0}
+.bars .row{margin:12px 0}.bar{height:14px;border-radius:8px;background:var(--bd);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--ac);transition:width .6s}.bar i.b{background:var(--ac2)}
+.kpi{font-size:28px;font-weight:bold;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right}td:first-child,th:first-child{text-align:left}
+.wrap{overflow-x:auto}
+footer{text-align:center;color:var(--mu);padding:20px;font-size:14px}
+.map{aspect-ratio:16/7;border-radius:16px;background:linear-gradient(135deg,#6b8f71,#c9b98f);display:grid;place-items:center;color:#fff;text-align:center;padding:14px}
+@media(max-width:600px){.hero h1{font-size:48px}}
+.it{display:flex;justify-content:space-between;gap:10px}.pr{color:var(--ac);font-weight:bold;white-space:nowrap}.note{color:var(--mu);font-size:13px;margin-top:14px}#sub{margin-bottom:18px}
+</style>
+</head>
+<body>
+<header>
+<span class="logo">Malec</span>
+<nav id="nav"></nav>
+<button id="th" title="Cambiar tema">◐</button>
+</header>
+<main>
+<div class="tabs" id="sub" style="display:none"></div>
+
+<section id="inicio">
+<div class="hero"><h1>Malec</h1><p>Repostería gourmet · Mazatlán, Sinaloa</p><p><em>“Cada bocado, una obra de arte”</em></p><button class="btn" onclick="go('nosotros')">Conócenos</button></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Artesanal</h3><p>Repostería de alta calidad con ingredientes selectos.</p></div>
+<div class="card"><h3>Creativa</h3><p>Diseños y sabores únicos para tus momentos especiales.</p></div>
+<div class="card"><h3>Cercana</h3><p>Trato personalizado, de la receta a la presentación.</p></div>
+</div>
+</section>
+
+<section id="menu">
+<h2>Menú gourmet</h2><p class="sub">Postres, pasteles y café para tus momentos especiales.</p>
+<div class="tabs" id="mt"></div>
+<div class="grid" id="mg"></div>
+<p class="note">Precios en MXN, de ejemplo: ajústalos a los reales de MALEC. Pedidos personalizados bajo solicitud.</p>
+</section>
+
+<section id="nosotros">
+<h2>¿Quiénes somos y qué hacemos?</h2>
+<p class="sub">Una repostería gourmet dirigida por un equipo de 5 personas que comparten la pasión por crear postres únicos.</p>
+<div class="grid">
+<div class="card"><h3>Qué hacemos</h3><p>Repostería artesanal de alta calidad, con ingredientes selectos y diseños y sabores creativos.</p></div>
+<div class="card"><h3>Para quién</h3><p>Clientes de Mazatlán, Sinaloa, que buscan postres para sus momentos especiales.</p></div>
+<div class="card"><h3>Cómo lo hacemos</h3><p>Con atención al detalle, trato cercano y personalizado, de la receta a la presentación.</p></div>
+<div class="card"><h3>Nuestro equipo</h3><p>5 personas al frente del negocio, con roles que se complementan.</p></div>
+</div>
+</section>
+
+<section id="historia">
+<h2>Nuestra historia</h2><p class="sub">Del pan a la repostería gourmet</p>
+<div class="tl">
+<div class="card"><h3>El origen</h3><p>MALEC nació como una panadería, a partir de la idea de una de nuestras compañeras. La idea nos gustó y entre todos empezamos a complementarla.</p></div>
+<div class="card"><h3>Poco a poco</h3><p>Fuimos agregando productos de repostería hasta que se volvió el corazón del negocio.</p></div>
+<div class="card"><h3>El nombre</h3><p>MALEC está formado por la primera letra del nombre de cada integrante del equipo. La combinación nos gustó y se quedó.</p></div>
+<div class="card"><h3>La evolución</h3><p>Conforme avanzamos en el proyecto, la propuesta fue tomando forma: de panadería a repostería gourmet y artesanal.</p></div>
+</div>
+</section>
+
+<section id="mision">
+<h2>Misión y visión</h2>
+<div class="mv">
+<div class="card"><h2>Misión</h2><p style="color:var(--tx)">Crear experiencias únicas a través de repostería artesanal de alta calidad, combinando ingredientes selectos con técnicas refinadas para sorprender el paladar de nuestros clientes en Mazatlán, Sinaloa.</p></div>
+<div class="card"><h2>Visión</h2><p style="color:var(--tx)">Ser una repostería que llegue a múltiples puntos de venta, llevando nuestros productos a más comunidades y consolidando nuestra presencia en la región.</p></div>
+</div>
+</section>
+
+<section id="valores">
+<h2>Valores que nos rigen</h2><p class="sub">Toca un valor para ver su descripción.</p>
+<div class="grid" id="vals"></div>
+</section>
+
+<section id="organigrama">
+<h2>Organigrama general</h2><p class="sub">Pastelería gourmet MALEC · toca un área para ver sus funciones.</p>
+<div class="root">Dirección General</div>
+<div class="legal">- - - Asesoría legal</div>
+<div class="grid" id="areas"></div>
+</section>
+
+<section id="foda">
+<h2>FODA</h2>
+<div class="tabs" id="ft"></div>
+<div class="card"><ul class="list" id="fl"></ul></div>
+</section>
+
+<section id="impactos">
+<h2>Impactos de nuestro proyecto</h2>
+<div class="grid">
+<div class="card"><h3>Impacto económico</h3><ul class="list"><li>Generación de empleos</li><li>Impulso a proveedores locales</li><li>Fortalecimiento del comercio</li></ul></div>
+<div class="card"><h3>Impacto social</h3><ul class="list"><li>Desarrollo y capacitación del personal</li><li>Productos para diferentes gustos y necesidades</li><li>Espacios para compartir y celebrar</li></ul></div>
+<div class="card"><h3>Impacto ambiental</h3><ul class="list"><li>Uso responsable de materias primas</li><li>Empaques reciclables o biodegradables</li><li>Reducción del desperdicio</li></ul></div>
+</div>
+<p class="sub" style="margin-top:14px"><em>En MALEC buscamos crecer con calidad, compromiso y responsabilidad con nuestro entorno.</em></p>
+</section>
+
+<section id="finanzas">
+<h2>Finanzas (julio–diciembre)</h2>
+<div class="grid">
+<div class="card"><p>Punto de equilibrio mensual</p><div class="kpi">$5,864,312.51</div></div>
+<div class="card"><p>Margen de contribución</p><div class="kpi">64.38%</div></div>
+<div class="card"><p>Costos fijos mensuales</p><div class="kpi">$3,775,258.88</div></div>
+<div class="card"><p>Saldo final de efectivo (dic.)</p><div class="kpi">$7,859,967.69</div></div>
+</div>
+<h3 style="margin-top:22px">Ventas netas vs. punto de equilibrio</h3>
+<div class="card bars" id="bars"></div>
+<h3 style="margin-top:22px">Utilidad neta mensual</h3>
+<div class="card wrap"><table id="tb"></table></div>
+</section>
+
+<section id="ubicacion">
+<h2>Ubicación principal</h2>
+<div class="map"><div><strong>Paseo Claussen, Mazatlán, Sinaloa</strong><br>Terreno de 926.66 m²</div></div>
+<div class="card" style="margin-top:14px"><p style="color:var(--tx)">Aquí llevamos a cabo el horneado y personalizado de pasteles y postres. De aquí se llevan los pasteles a la otra ubicación o al domicilio del cliente (en caso de mayoreo o algún evento). También se realiza la venta dentro del establecimiento.</p></div>
+</section>
+
+<section id="contacto">
+<h2>Contacto y equipo</h2>
+<div class="grid">
+<div class="card"><h3>Instagram</h3><p><a href="https://www.instagram.com/reposteria.malec" target="_blank" rel="noopener" style="color:var(--ac)">@reposteria.malec</a></p></div>
+<div class="card"><h3>Dónde estamos</h3><p>Mazatlán, Sinaloa, México</p></div>
+<div class="card"><h3>Redes</h3><p>Facebook, Instagram y TikTok</p></div>
+</div>
+<h3 style="margin-top:22px">Integrantes</h3>
+<div class="grid">
+<div class="card"><p style="color:var(--tx)">Coronado Lizárraga América Guadalupe</p></div>
+<div class="card"><p style="color:var(--tx)">Díaz Camacho Karla Mariel</p></div>
+<div class="card"><p style="color:var(--tx)">Cervantes Osuna Angel Leonardo</p></div>
+<div class="card"><p style="color:var(--tx)">Contreras Rodríguez César Geovani</p></div>
+<div class="card"><p style="color:var(--tx)">Esquer Hernández Ever Jediael</p></div>
+</div>
+</section>
+</main>
+<footer>MALEC Repostería · “Cada bocado, una obra de arte”</footer>
+<script>
+var S=[["inicio","Inicio"],["menu","Menú"],["nosotros","Nosotros"],["contacto","Contacto"]];
+var N=[["nosotros","Quiénes somos"],["historia","Historia"],["mision","Misión y visión"],["valores","Valores"],["organigrama","Organigrama"],["foda","FODA"],["impactos","Impactos"],["finanzas","Finanzas"]];
+var sub=document.getElementById('sub');
+N.forEach(function(s){var b=document.createElement('button');b.textContent=s[1];b.dataset.s=s[0];b.onclick=function(){go(s[0])};sub.appendChild(b)});
+var nav=document.getElementById('nav');
+S.forEach(function(s){var b=document.createElement('button');b.textContent=s[1];b.dataset.s=s[0];b.onclick=function(){go(s[0])};nav.appendChild(b)});
+function go(id){var isN=N.some(function(s){return s[0]===id}),isC=id==='ubicacion'||id==='contacto';
+if(!isN&&!isC&&!S.some(function(s){return s[0]===id}))id='inicio';
+var top=isN?'nosotros':isC?'contacto':id;
+document.querySelectorAll('section').forEach(function(e){e.classList.toggle('on',isC?(e.id==='contacto'||e.id==='ubicacion'):e.id===id)});
+nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.s===top)});
+sub.style.display=isN?'flex':'none';sub.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id)});
+if(location.hash!=='#'+id)location.hash=id;window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
+var V=[["Calidad","Procesos y servicios."],["Creatividad","Diseños y creatividad en sabores."],["Detalle","Cuidado en cada paso, desde la receta hasta la presentación."],["Pasión","Amor genuino por el oficio."],["Respeto","A la repostería y al trabajador."],["Cercanía","Trato cálido y personalizado con el cliente."],["Honestidad y transparencia","Comunicar la verdad y proporcionar información clara."],["Responsabilidad y compromiso","Cumplir con esfuerzo por satisfacer las necesidades del consumidor y responder ante cualquier problema."],["Confianza, integridad y empatía","Actuar de la manera correcta referente a nuestros clientes y trabajadores."]];
+var vh='';V.forEach(function(v){vh+='<div class="card val" onclick="this.classList.toggle(\'on\')"><h3>'+v[0]+'</h3><p>'+v[1]+'</p></div>'});
+document.getElementById('vals').innerHTML=vh;
+var A=[["Administración y finanzas","Contabilidad|Presupuestos|Costos y análisis financiero|Tesorería|Facturación"],["Recursos humanos","Reclutamiento y selección|Capacitación|Evaluación de desempeño|Nómina|Bienestar laboral"],["Producción","Elaboración de pasteles y postres|Decoración|Control de procesos|Programación de producción"],["Investigación y desarrollo","Nuevos productos|Nuevos sabores|Innovación en diseños|Pruebas y mejoras"],["Compras","Selección de proveedores|Compras de materias primas|Negociaciones|Control de inventarios"],["Marketing y publicidad","Estrategias de marketing|Redes sociales|Publicidad|Diseño gráfico|Promociones y campañas"],["Ventas","Ventas en tienda|Ventas en línea|Cotizaciones|Seguimiento de pedidos|Gestión de clientes"],["Atención al cliente","Asesoría personalizada|Seguimiento de pedidos|Quejas y sugerencias|Fidelización de clientes"],["Tecnología","Soporte técnico|Sistemas informáticos|Página web y tienda en línea|Bases de datos|Seguridad digital"],["Almacén","Recepción de mercancía|Almacenamiento|Control de inventarios|Surtido de materiales"],["Control de calidad","Verificación de calidad|Higiene y seguridad alimentaria|Supervisión de procesos|Normas y certificaciones"],["Logística y distribución","Planeación de rutas|Distribución de productos|Entregas locales y foráneas|Control de flota"],["Servicios generales","Mantenimiento de instalaciones y equipos|Limpieza y sanitización|Seguridad|Servicios generales"],["Sucursales","Operación de tiendas|Exhibición de productos|Atención al cliente|Cumplimiento de metas"]];
+var ah='';A.forEach(function(a){ah+='<div class="card area" onclick="this.classList.toggle(\'on\')"><h3>'+a[0]+'</h3><ul><li>'+a[1].split('|').join('</li><li>')+'</li></ul></div>'});
+document.getElementById('areas').innerHTML=ah;
+var F={"Fortalezas":["Locales físicos que permiten atención directa al cliente","Venta mediante tienda física y plataformas digitales","Capacidad para crear productos exclusivos de la marca","Capacidad de inversión en publicidad, tecnología e innovación","Suscripciones mensuales y tarjeta de fidelidad","Ofertas diferenciadas para clientes distinguidos","Promoción en redes sociales (Facebook, Instagram y TikTok)"],"Oportunidades":["Servicio de pedidos y entregas a domicilio","Alianzas con cafeterías, restaurantes y empresas","Uso de plataformas digitales para recibir pedidos"],"Debilidades":["Altos costos de mantenimiento de maquinaria y equipos","Dependencia de insumos con precios variables","Marca aún en posicionamiento","Capacidad de producción limitada en temporadas altas"],"Amenazas":["Alta competencia entre panaderías, reposterías, supermercados y cadenas especializadas","Incremento en los costos de transporte, combustible y servicios logísticos","Reducción del poder adquisitivo de los consumidores en periodos de dificultad económica"]};
+var ft=document.getElementById('ft');
+Object.keys(F).forEach(function(k,i){var b=document.createElement('button');b.textContent=k;b.onclick=function(){ft.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('fl').innerHTML='<li>'+F[k].join('</li><li>')+'</li>'};ft.appendChild(b);if(i==0)b.click()});
+var M=["Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],VN=[6434275,6568365,6434275,6903590,7574040,8445625],PE=[5861381,5862056,5861381,5863629,5866360,5869264],UN=[221397,272925,221397,401743,659380,994308];
+function m(n){return '$'+n.toLocaleString('en-US')}
+var bh='',mx=8445625;M.forEach(function(x,i){bh+='<div class="row"><strong>'+x+'</strong> <span style="color:var(--mu)">· ventas '+m(VN[i])+' · equilibrio '+m(PE[i])+'</span><div class="bar"><i data-w="'+(VN[i]/mx*100)+'" style="width:0"></i></div><div class="bar"><i class="b" data-w="'+(PE[i]/mx*100)+'" style="width:0"></i></div></div>'});
+document.getElementById('bars').innerHTML=bh;
+setTimeout(function(){document.querySelectorAll('.bar i').forEach(function(e){e.style.width=e.dataset.w+'%'})},100);
+var th='<tr><th>Mes</th><th>Ventas netas</th><th>Utilidad neta</th></tr>';M.forEach(function(x,i){th+='<tr><td>'+x+'</td><td>'+m(VN[i])+'</td><td>'+m(UN[i])+'</td></tr>'});
+document.getElementById('tb').innerHTML=th;
+document.getElementById('th').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+var MN={"Pasteles":[["Red velvet","Con betún de queso crema y migas de vainilla.","$65"],["Chocolate belga","Bizcocho húmedo con ganache de chocolate semiamargo.","$70"],["Tres leches de frutos rojos","Clásico suave con compota de frutos rojos.","$65"],["Zanahoria y nuez","Especiado, con crema de queso y nuez tostada.","$65"]],"Postres":[["Tarta de limón","Base de galleta, crema cítrica y merengue flameado.","$75"],["Cheesecake de maracuyá","Cremoso, con salsa de maracuyá.","$80"],["Tiramisú","Mascarpone, café y cacao en vaso.","$70"],["Macarons (caja de 6)","Sabores de temporada.","$150"],["Fresas con chocolate","Fresas bañadas en chocolate, vaso o caja.","$90"],["Éclair de vainilla","Choux relleno de crema pastelera y glaseado.","$55"]],"Café":[["Espresso","Intenso y corto.","$40"],["Americano","Espresso alargado con agua caliente.","$45"],["Capuchino","Espresso con leche vaporizada y espuma.","$55"],["Latte de vainilla","Suave, con jarabe de vainilla.","$60"],["Moka","Espresso, chocolate y leche.","$65"],["Chai latte","Té especiado con leche.","$60"],["Frappé de caramelo","Café frío licuado con caramelo.","$75"],["Café de olla gourmet","Canela y piloncillo, a nuestro estilo.","$50"]]};
+var mt=document.getElementById('mt');
+Object.keys(MN).forEach(function(k,i){var b=document.createElement('button');b.textContent=k;b.onclick=function(){mt.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('mg').innerHTML=MN[k].map(function(p){return '<div class="card"><div class="it"><h3>'+p[0]+'</h3><span class="pr">'+p[2]+'</span></div><p>'+p[1]+'</p></div>'}).join('')};mt.appendChild(b);if(i==0)b.click()});
+go(location.hash.slice(1)||'inicio');
+</script>
+</body>
+</html>
